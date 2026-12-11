@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both finite input types have a zero element and an inclusive last index, with last indices four and five respectively.",
+      "clause": "scenario",
+      "conclusion": "All conditional tables under consideration use those domains throughout the no signalling and loss definitions.",
+      "definitions": "The Lean types Fin five, Fin six and two copies of Bool give exactly the stated input and successful output sets.",
+      "dependencies": "Only finite index types and a real valued conditional table are needed. No state or measurement operators are imposed.",
+      "hypotheses": "The successful output is binary for each party and the domain is the ordered five by six bipartite Bell scenario.",
+      "nonvacuity": "The label sets are nonempty and support, for example, the deterministic table that always returns zero on both sides.",
+      "quantifiers": "The two input domains are fixed, and every party has two successful output labels at each input.",
+      "scope_and_credit": "Cope gives the general scenario in the preliminaries and singles out this ordered pair in the second conclusions paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries and deterministic slices are permitted. The normalization makes an all zero slice impossible.",
+      "clause": "conditional-probability",
+      "conclusion": "The two conjuncts make each input slice a genuine conditional probability distribution, without requiring full support.",
+      "definitions": "The inner and outer sums enumerate the two Bob outputs and two Alice outputs, so they sum the four joint entries.",
+      "dependencies": "The finite sums over Bool express exactly the source conditional distribution, including when some entries vanish.",
+      "hypotheses": "The real table is both nonnegative and normalized before any detector failure is added.",
+      "nonvacuity": "The table supported on the constant zero pair is a normalized nonnegative slice at every input.",
+      "quantifiers": "Nonnegativity is required for every joint entry and normalization is required separately for each fixed input pair.",
+      "scope_and_credit": "Nonnegativity and normalization unpack Cope’s conditional probability distribution on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal choices of Bob’s input give a permitted reflexive instance and distinct inputs are also universally covered.",
+      "clause": "alice-marginal",
+      "conclusion": "Alice’s marginal is a function of her input and successful output alone, as used when only Bob fails.",
+      "definitions": "Summing over Bob’s successful output leaves Alice’s marginal. The kept Alice input and output do not change.",
+      "dependencies": "The sum uses the original Bool outcomes. No failure outcome or postselection occurs in this condition.",
+      "hypotheses": "The Alice marginal constraint is imposed before loss and holds for any choices of the two Bob inputs.",
+      "nonvacuity": "For the constant output table the Alice marginal agrees at all Bob inputs, so the condition permits valid tables.",
+      "quantifiers": "For each fixed Alice input and Alice output, Lean compares the sums at every pair of Bob inputs.",
+      "scope_and_credit": "Printed equations one and two transpose the varied input relative to the retained marginal. The isolation prose and equation three support varying the other party’s input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same Alice input may appear on both sides, and the condition also covers arbitrary distinct Alice inputs.",
+      "clause": "bob-marginal",
+      "conclusion": "Bob’s marginal is a function of his input and successful output alone, as used when only Alice fails.",
+      "definitions": "Summing over Alice’s successful output leaves Bob’s marginal. The kept Bob input and output do not change.",
+      "dependencies": "The sum is over the two original Alice outputs. The Bob output remains fixed within and across the sums.",
+      "hypotheses": "The Bob marginal constraint is imposed on every binary table used as input to the loss operation.",
+      "nonvacuity": "The constant output table satisfies this condition because its Bob marginal is independent of either input.",
+      "quantifiers": "For each fixed Bob input and Bob output, Lean compares the sums at every pair of Alice inputs.",
+      "scope_and_credit": "The standard direction follows from isolation and the Bob marginal in equation three. The two printed displays swap which input is varied.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At unit efficiency every entry involving a failure is zero and the detected subtable agrees with the original table.",
+      "clause": "independent-loss",
+      "conclusion": "Both successes use the joint entry times efficiency squared. Single failures use the surviving party’s marginal times efficiency times failure probability. Double failure uses failure probability squared.",
+      "definitions": "Some wraps a successful bit and none represents the distinct failure label, giving exactly three augmented outputs per party.",
+      "dependencies": "The two marginal sums in the single failure branches use the same table as the joint branch, with input independence supplied by the two prior constraints.",
+      "hypotheses": "The original binary probability table is no signalling and the same efficiency is used independently for Alice and Bob.",
+      "nonvacuity": "The output always includes the failure label even at unit efficiency. For efficiencies strictly below one, the double failure entry is positive.",
+      "quantifiers": "For the same real efficiency on both sides, each of the four success and failure patterns is defined at every input pair.",
+      "scope_and_credit": "Printed page two equation three gives these four cases. The two single failure rows are listed in the opposite order there, with the same surviving marginals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual weights may be zero. The full strategy space includes responses that always fail on either side.",
+      "clause": "convex-weights",
+      "conclusion": "The hidden variable law is a normalized convex mixture over the deterministic strategy pairs.",
+      "definitions": "A response is a function from one party’s input type to its own augmented output type. A strategy pair consists of one such function for each party.",
+      "dependencies": "Finset universal enumeration includes all functions and ordered pairs of functions on the finite types.",
+      "hypotheses": "Weights are nonnegative and their sum over the entire finite strategy space equals one.",
+      "nonvacuity": "The finite response space is nonempty because the constant failure functions are members, so the weight constraints have genuine probability meaning.",
+      "quantifiers": "For each tested lossy table there exists one real weight function on all pairs of deterministic responses.",
+      "scope_and_credit": "Printed page two identifies locality with the convex hull of deterministic responses. Equation three extends the outcome sets used for that locality test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality covers one failed output and two failed outputs, as well as all four pairs of successful bits.",
+      "clause": "pointwise-locality",
+      "conclusion": "The weighted indicator sum must reproduce the loss table entry by entry, including successful pairs and every failure pattern.",
+      "definitions": "The product of the two deterministic response indicators is represented by one conditional on both output matches.",
+      "dependencies": "The two component projections evaluate the local responses. Multiplying by zero or one implements the joint indicator in the manuscript.",
+      "hypotheses": "The response functions act only on their respective inputs. Independence of the mixture weights from inputs is enforced by their type and placement.",
+      "nonvacuity": "The rule is substantive because it requires all output entries to match simultaneously, with the same normalized weights at every input pair.",
+      "quantifiers": "One fixed set of weights is selected before quantifying every input pair and every pair of augmented outputs.",
+      "scope_and_credit": "Cope’s deterministic local mixture on printed page two applies to the enlarged output domain of the independent loss table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The baseline value itself is excluded and efficiency one is included. A mere reconstruction at the baseline cannot satisfy the target.",
+      "clause": "strict-common-efficiency",
+      "conclusion": "The witness interval expresses improvement of the baseline and preserves the physical upper endpoint.",
+      "definitions": "This efficiency is the probability of a successful detection per party in Cope’s independent loss model.",
+      "dependencies": "The baseline is obtained by substituting five and six into the bound just after equation eight. The upper endpoint comes from probability.",
+      "hypotheses": "The efficiency must be strictly greater than three sevenths and at most one. Strict improvement already implies positive efficiency.",
+      "nonvacuity": "The interval has admissible real values. Feasibility of the common local model within the interval is the mathematical question.",
+      "quantifiers": "One real efficiency is chosen before the universal quantifier over input probability tables and is common to both detectors.",
+      "scope_and_credit": "Cope proved the baseline and proposed improving the asymmetric strategy. The chosen interval formalizes the requested improvement for the explicitly named case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The locality test includes all augmented outputs at all inputs even at the unit efficiency endpoint, when failure probabilities vanish.",
+      "clause": "universal-local-simulation",
+      "conclusion": "The positive target is a universal reconstruction at a strict improvement in efficiency, using deterministic local mixtures, with the efficiency shared by all tables.",
+      "definitions": "The conclusion applies isLocal to the full lossy table and uses the no signalling predicate to restrict the original binary table.",
+      "dependencies": "Printed pages two and three describe finite convex mixtures and the threshold for the entire no signalling space. The loss map preserves normalized mixtures at fixed efficiency.",
+      "hypotheses": "Every binary no signalling probability table is included. The mathematical specification places no quantum realizability or strategy family restriction on the simulation.",
+      "nonvacuity": "There are qualifying distributions, such as a constant deterministic probability table. A witness must meet the locality requirement for every qualifying distribution.",
+      "quantifiers": "There exists a common efficiency such that for every qualifying table there exists a local mixture, with its weights permitted to depend on that table.",
+      "scope_and_credit": "Printed page seven asks for an improved asymmetric strategy and singles out five and six inputs. The separate symmetric equality and its thirteen input refutation have different domains and conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f4fba9e7816266ee7bb659149593bd81b7cf919d452f9ea5632e41ca903585c",
+  "repository": "lean4human/L4H-20261211-092203-36F0-CopeFiveBySixLocalDetectionImprovement",
+  "reviewer_operation": "site-review-m0BWZp-OmYHlITw6lmc3h0ZLpB13gOJXPtz42u7RGzM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the restrictions on the ordered input domains and successful outputs, all four conditions on the original probability table, all four independent loss cases, the deterministic convex mixture and its pointwise equality, the strict efficiency interval and the order of the witnesses. On printed pages two and three Cope describes the two isolated parties, the conditional distribution, the failure model and the threshold for the full no signalling space. The isolation prose and the marginals in the loss formula settle which party’s input can vary despite the two transposed preliminaries displays. Immediately after equation eight on page five the derived bound gives three sevenths at five and six inputs. The first two paragraphs on page six report the specific guessing variants. The second conclusions paragraph on page seven singles out the case and proposes improvement. The source states that the existing bound is not tight. The registration captures the proposed improved local construction, and the cited paper provides the baseline and the limits of tested variants. The asymmetric construction is independent of the same paper’s symmetric equality and the corresponding refutation.",
+  "source_digest": "c67aa49d80b6dcc620fe3abe332e87a6b8c2ea9166639bf996b96d4de068df72",
+  "target_id": "proposition"
+}
