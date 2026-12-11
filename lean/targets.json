@@ -24,6 +24,30 @@
           "value": "改进这一构造将严格提高五对六输入二元贝尔场景的无信号探测阈值的已知下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict lower endpoint excludes a construction that works only at three sevenths. At unit efficiency the model reduces to the original table with zero failure entries. No marginal division or positivity of individual entries is required.",
+        "correspondence": {
+          "conclusion": "A single common efficiency must work for every admissible table. For each table, a probability law over deterministic local responses must reproduce the entire lossy table.",
+          "correspondence": "The finite Lean input and output types, two marginal equalities, four loss branches, normalized weights and output indicator sum translate the manuscript directly. The target orders the common efficiency before all tables and the weights after each table.",
+          "definitions": "The definitions are the binary bipartite no signalling polytope, the enlarged output set including failure, independent equal efficiency loss and the convex hull of deterministic responses on that enlarged set.",
+          "hypotheses": "The original table is nonnegative and normalized and obeys both input independent marginal constraints. The common real efficiency is strictly above the Cope bound and is no greater than one.",
+          "reviewer": "site-review-m0BWZp-OmYHlITw6lmc3h0ZLpB13gOJXPtz42u7RGzM",
+          "scope": "The source proposes a construction for a specific asymmetric case. Printed page five gives the benchmark, printed page six reports limits for selected strategies and page seven identifies the extension. Cope states that the benchmark is not tight and the cited passages give no construction above it.",
+          "source_statement": "Cope’s second conclusions paragraph on printed page seven proposes improving the local strategy for asymmetric measurement capabilities and explicitly identifies Alice’s five inputs and Bob’s six inputs."
+        },
+        "dependencies": "The formal proposition relies on Mathlib for finite types, finite sums and real arithmetic. Its no signalling, loss and locality definitions are local to the frozen target. No conjecture or prior refutation is imported.",
+        "domains": "The ordered input domains have five and six elements respectively. Each party starts with two successful output labels and then gains one failure label. All probabilities, efficiency and weights are real.",
+        "evidence": {
+          "audit_sha256": "b9d1713ff790fb5feba392e39d3a08d9fa0c7ba19af619944f983b5f2baf804a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f4fba9e7816266ee7bb659149593bd81b7cf919d452f9ea5632e41ca903585c"
+        },
+        "nonvacuity": "Deterministic constant output tables satisfy all the hypotheses, the trial efficiency interval is nonempty, and the deterministic response space contains constant maps. These facts do not prove that an improved efficiency works universally.",
+        "preparer": "site-publication-f489e7e8553c99af65509cecbb7e87a58835a644",
+        "reviewer": "site-review-m0BWZp-OmYHlITw6lmc3h0ZLpB13gOJXPtz42u7RGzM",
+        "source_sha256": "c67aa49d80b6dcc620fe3abe332e87a6b8c2ea9166639bf996b96d4de068df72",
+        "target_digest": "9fd99371cb5e3f4781e56b4ad39227b53fd3632c130defac443e7a02fc91f14a"
+      },
       "source": {
         "authors": [
           "Thomas Cope"
@@ -34,7 +58,7 @@
         "revision": "f489e7e8553c99af65509cecbb7e87a58835a644",
         "sha256": "c67aa49d80b6dcc620fe3abe332e87a6b8c2ea9166639bf996b96d4de068df72"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9fd99371cb5e3f4781e56b4ad39227b53fd3632c130defac443e7a02fc91f14a"
     }
   }
