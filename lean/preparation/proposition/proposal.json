@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let Alice have five inputs and Bob six, with two successful outcomes per party.",
+      "id": "scenario",
+      "lean_fragment": "  let isNoSignalling (p : Fin 5 → Fin 6 → Bool → Bool → ℝ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All entries of $p$ are nonnegative and satisfy $\\sum_{a,b}p(a,b\\mid x,y)=1$ for every $x\\in X$ and $y\\in Y$.",
+      "id": "conditional-probability",
+      "lean_fragment": "    (∀ x y a b, 0 ≤ p x y a b) ∧\n    (∀ x y, Finset.univ.sum (fun a : Bool =>\n      Finset.univ.sum (fun b : Bool => p x y a b)) = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No-signalling means $\\sum_{b}p(a,b\\mid x,y)=\\sum_b p(a,b\\mid x,y')$ for every $x,y,y',a$",
+      "id": "alice-marginal",
+      "lean_fragment": "    (∀ x y yPrime a, Finset.univ.sum (fun b : Bool => p x y a b) =\n      Finset.univ.sum (fun b : Bool => p x yPrime a b)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sum_{a}p(a,b\\mid x,y)=\\sum_a p(a,b\\mid x',y)$ for every $x,x',y,b$.",
+      "id": "bob-marginal",
+      "lean_fragment": "    (∀ x xPrime y b, Finset.univ.sum (fun a : Bool => p x y a b) =\n      Finset.univ.sum (fun a : Bool => p xPrime y a b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Introduce a distinct failure outcome $F$ for each party and set $O=\\{0,1,F\\}$. The equal-efficiency failures are independent, so for every input pair and every pair of successful outcomes the full table is defined by\n$$\n\\begin{aligned}\np_\\eta(a,b\\mid x,y)&=\\eta^2p(a,b\\mid x,y),\\\\\np_\\eta(a,F\\mid x,y)&=\\eta(1-\\eta)p_A(a\\mid x),\\\\\np_\\eta(F,b\\mid x,y)&=\\eta(1-\\eta)p_B(b\\mid y),\\\\\np_\\eta(F,F\\mid x,y)&=(1-\\eta)^2 .\n\\end{aligned}\n$$",
+      "id": "independent-loss",
+      "lean_fragment": "  let lossy (eta : ℝ) (p : Fin 5 → Fin 6 → Bool → Bool → ℝ)\n      (x : Fin 5) (y : Fin 6) (a b : Option Bool) : ℝ :=\n    match a, b with\n    | some a, some b => eta ^ 2 * p x y a b\n    | some a, none => eta * (1 - eta) * Finset.univ.sum (fun b : Bool => p x y a b)\n    | none, some b => eta * (1 - eta) * Finset.univ.sum (fun a : Bool => p x y a b)\n    | none, none => (1 - eta) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Locality of $p_\\eta$ means there are real weights $w_{f,g}\\ge 0$ on all pairs of deterministic responses $f:X\\to O$, $g:Y\\to O$, with $\\sum_{f,g}w_{f,g}=1$,",
+      "id": "convex-weights",
+      "lean_fragment": "  let isLocal (q : Fin 5 → Fin 6 → Option Bool → Option Bool → ℝ) : Prop :=\n    ∃ w : ((Fin 5 → Option Bool) × (Fin 6 → Option Bool)) → ℝ,\n      (∀ s, 0 ≤ w s) ∧\n      (Finset.univ.sum w = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Locality of $p_\\eta$ means there are real weights $w_{f,g}\\ge 0$ on all pairs of deterministic responses $f:X\\to O$, $g:Y\\to O$, with $\\sum_{f,g}w_{f,g}=1$, such that the following holds for every $x\\in X$, $y\\in Y$, and $a',b'\\in O$:\n$$\np_\\eta(a',b'\\mid x,y)=\n\\sum_{f:X\\to O}\\sum_{g:Y\\to O} w_{f,g}\\,\\mathbf{1}_{\\{f(x)=a',\\,g(y)=b'\\}}.\n$$",
+      "id": "pointwise-locality",
+      "lean_fragment": "    ∃ w : ((Fin 5 → Option Bool) × (Fin 6 → Option Bool)) → ℝ,\n      (∀ s, 0 ≤ w s) ∧\n      (Finset.univ.sum w = 1) ∧\n      (∀ x y a b, q x y a b = Finset.univ.sum (fun s =>\n        w s * (if s.1 x = a ∧ s.2 y = b then 1 else 0)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct a local hidden-variable simulation at a single common detection efficiency $\\eta$ with $\\frac{3}{7}<\\eta\\le 1$.",
+      "id": "strict-common-efficiency",
+      "lean_fragment": "  ∃ eta : ℝ, (3 : ℝ) / 7 < eta ∧ eta ≤ 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every binary no-signalling table $p$, the simulation must reproduce the full independently lossy table $p_\\eta$, including failures. Its mixture weights may depend on $p$, but are shared across all input pairs.",
+      "id": "universal-local-simulation",
+      "lean_fragment": "  ∃ eta : ℝ, (3 : ℝ) / 7 < eta ∧ eta ≤ 1 ∧\n    ∀ p : Fin 5 → Fin 6 → Bool → Bool → ℝ,\n      isNoSignalling p → isLocal (lossy eta p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f489e7e8553c99af65509cecbb7e87a58835a644",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies one common efficiency strictly greater than three sevenths and at most one. For each binary no signalling table it requires a normalized mixture of deterministic local responses that reproduces every entry of the full independently lossy table.",
+      "credit": "Thomas Cope proposed improving the asymmetric strategy and singled out the five input and six input case. His two input guessing construction furnished the baseline of three sevenths. He reported the range of the variants tested and left the improved construction as a possible extension.",
+      "motivation": "Cope’s binary Bell model leaves room to improve the guaranteed efficiency when Alice has five inputs and Bob has six. A local simulation valid for every binary no signalling table at a single higher efficiency would raise the rigorous lower bound on the no signalling detection threshold.",
+      "statement": "Let Alice have five inputs and Bob six, with two successful outcomes per party. Construct a local hidden-variable simulation at a single common detection efficiency $\\eta$ with $\\frac{3}{7}<\\eta\\le 1$. For every binary no-signalling table $p$, the simulation must reproduce the full independently lossy table $p_\\eta$, including failures. Its mixture weights may depend on $p$, but are shared across all input pairs. The baseline $\\frac{3}{7}$ is the bound obtained from Cope’s two-input guessing strategy in this scenario.",
+      "title": "Improving Cope’s binary-outcome local model for five and six inputs"
+    },
+    "zh": {
+      "contribution": "本题把改进写成一个独立构造目标。双方采用同一个严格大于七分之三且不超过一的效率。每张二元无信号表都须有一组归一化的确定性局域响应权重，逐项复现两方独立失效后的完整概率表。",
+      "credit": "Thomas Cope 提出改进不对称局域策略，并点名五对六输入场景。他以双输入猜测构造给出七分之三的基准，报告了所试变体的适用范围，并把改进构造列为后续研究方向。",
+      "motivation": "在 Alice 有五个输入、Bob 有六个输入的二元贝尔场景中，Cope 的局域模拟仍有改进空间。若能在同一个更高的探测效率下模拟每张二元无信号表，就能严格提高该场景无信号探测阈值的已知下界。",
+      "statement": "设 Alice 有五个输入、Bob 有六个输入，双方各有两个成功输出。构造一个局域隐变量模拟，使双方采用同一个探测效率 $\\eta$，满足 $\\frac{3}{7}<\\eta\\le 1$。对每个二元无信号表 $p$，该模拟都必须复现两方独立失效后得到的完整表 $p_\\eta$，包括失效输出。混合权重可以依赖于 $p$，但须对所有输入对共用。基准 $\\frac{3}{7}$ 是 Cope 的双输入猜测策略在此场景给出的界。",
+      "title": "改进 Cope 的五对六输入二元输出局域模型"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-092203-36F0-CopeFiveBySixLocalDetectionImprovement",
+  "review_scope": {
+    "boundary_cases": "The strict lower endpoint excludes a construction that works only at three sevenths. At unit efficiency the model reduces to the original table with zero failure entries. No marginal division or positivity of individual entries is required.",
+    "correspondence": {
+      "conclusion": "A single common efficiency must work for every admissible table. For each table, a probability law over deterministic local responses must reproduce the entire lossy table.",
+      "correspondence": "The finite Lean input and output types, two marginal equalities, four loss branches, normalized weights and output indicator sum translate the manuscript directly. The target orders the common efficiency before all tables and the weights after each table.",
+      "definitions": "The definitions are the binary bipartite no signalling polytope, the enlarged output set including failure, independent equal efficiency loss and the convex hull of deterministic responses on that enlarged set.",
+      "hypotheses": "The original table is nonnegative and normalized and obeys both input independent marginal constraints. The common real efficiency is strictly above the Cope bound and is no greater than one.",
+      "reviewer": "site-review-m0BWZp-OmYHlITw6lmc3h0ZLpB13gOJXPtz42u7RGzM",
+      "scope": "The source proposes a construction for a specific asymmetric case. Printed page five gives the benchmark, printed page six reports limits for selected strategies and page seven identifies the extension. Cope states that the benchmark is not tight and the cited passages give no construction above it.",
+      "source_statement": "Cope’s second conclusions paragraph on printed page seven proposes improving the local strategy for asymmetric measurement capabilities and explicitly identifies Alice’s five inputs and Bob’s six inputs."
+    },
+    "dependencies": "The formal proposition relies on Mathlib for finite types, finite sums and real arithmetic. Its no signalling, loss and locality definitions are local to the frozen target. No conjecture or prior refutation is imported.",
+    "domains": "The ordered input domains have five and six elements respectively. Each party starts with two successful output labels and then gains one failure label. All probabilities, efficiency and weights are real.",
+    "nonvacuity": "Deterministic constant output tables satisfy all the hypotheses, the trial efficiency interval is nonempty, and the deterministic response space contains constant maps. These facts do not prove that an improved efficiency works universally.",
+    "preparer": "site-publication-f489e7e8553c99af65509cecbb7e87a58835a644",
+    "reviewer": "site-review-m0BWZp-OmYHlITw6lmc3h0ZLpB13gOJXPtz42u7RGzM",
+    "source_sha256": "c67aa49d80b6dcc620fe3abe332e87a6b8c2ea9166639bf996b96d4de068df72",
+    "target_digest": "9fd99371cb5e3f4781e56b4ad39227b53fd3632c130defac443e7a02fc91f14a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Cope"
+    ],
+    "locator": "Printed page seven, second paragraph of Conclusions and Discussion. Printed pages five and six give the baseline and the attempted improvements. Printed pages two and three define the model.",
+    "path": "README.md",
+    "prior_credit": "Thomas Cope proposed improving the local strategy for asymmetric input counts and singled out the five-by-six case. He supplied the two-input guessing bound and reported the limits of the variants tested in that case.",
+    "revision": "f489e7e8553c99af65509cecbb7e87a58835a644",
+    "sha256": "c67aa49d80b6dcc620fe3abe332e87a6b8c2ea9166639bf996b96d4de068df72"
+  },
+  "source_digest": "c67aa49d80b6dcc620fe3abe332e87a6b8c2ea9166639bf996b96d4de068df72",
+  "sources": {
+    "README.md": {
+      "sha256": "c67aa49d80b6dcc620fe3abe332e87a6b8c2ea9166639bf996b96d4de068df72"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isNoSignalling (p : Fin 5 → Fin 6 → Bool → Bool → ℝ) : Prop :=\n    (∀ x y a b, 0 ≤ p x y a b) ∧\n    (∀ x y, Finset.univ.sum (fun a : Bool =>\n      Finset.univ.sum (fun b : Bool => p x y a b)) = 1) ∧\n    (∀ x y yPrime a, Finset.univ.sum (fun b : Bool => p x y a b) =\n      Finset.univ.sum (fun b : Bool => p x yPrime a b)) ∧\n    (∀ x xPrime y b, Finset.univ.sum (fun a : Bool => p x y a b) =\n      Finset.univ.sum (fun a : Bool => p xPrime y a b))\n  let lossy (eta : ℝ) (p : Fin 5 → Fin 6 → Bool → Bool → ℝ)\n      (x : Fin 5) (y : Fin 6) (a b : Option Bool) : ℝ :=\n    match a, b with\n    | some a, some b => eta ^ 2 * p x y a b\n    | some a, none => eta * (1 - eta) * Finset.univ.sum (fun b : Bool => p x y a b)\n    | none, some b => eta * (1 - eta) * Finset.univ.sum (fun a : Bool => p x y a b)\n    | none, none => (1 - eta) ^ 2\n  let isLocal (q : Fin 5 → Fin 6 → Option Bool → Option Bool → ℝ) : Prop :=\n    ∃ w : ((Fin 5 → Option Bool) × (Fin 6 → Option Bool)) → ℝ,\n      (∀ s, 0 ≤ w s) ∧\n      (Finset.univ.sum w = 1) ∧\n      (∀ x y a b, q x y a b = Finset.univ.sum (fun s =>\n        w s * (if s.1 x = a ∧ s.2 y = b then 1 else 0)))\n  ∃ eta : ℝ, (3 : ℝ) / 7 < eta ∧ eta ≤ 1 ∧\n    ∀ p : Fin 5 → Fin 6 → Bool → Bool → ℝ,\n      isNoSignalling p → isLocal (lossy eta p)\n",
+    "state": "preparing",
+    "target_digest": "9fd99371cb5e3f4781e56b4ad39227b53fd3632c130defac443e7a02fc91f14a"
+  },
+  "target_id": "proposition"
+}
