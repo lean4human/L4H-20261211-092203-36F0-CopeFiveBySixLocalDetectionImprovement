@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-092203-36F0-CopeFiveBySixLocalDetectionImprovement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let Alice have five inputs and Bob six, with two successful outcomes per party. Construct a local hidden-variable simulation at a single common detection efficiency $\\eta$ with $\\frac{3}{7}<\\eta\\le 1$. For every binary no-signalling table $p$, the simulation must reproduce the full independently lossy table $p_\\eta$, including failures. Its mixture weights may depend on $p$, but are shared across all input pairs. The baseline $\\frac{3}{7}$ is the bound obtained from Cope’s two-input guessing strategy in this scenario.",
+          "title": "Improving Cope’s binary-outcome local model for five and six inputs",
+          "value": "An improved construction would raise the rigorous lower bound on the no-signalling detection threshold in the five-by-six binary Bell scenario."
+        },
+        "zh": {
+          "statement": "设 Alice 有五个输入、Bob 有六个输入，双方各有两个成功输出。构造一个局域隐变量模拟，使双方采用同一个探测效率 $\\eta$，满足 $\\frac{3}{7}<\\eta\\le 1$。对每个二元无信号表 $p$，该模拟都必须复现两方独立失效后得到的完整表 $p_\\eta$，包括失效输出。混合权重可以依赖于 $p$，但须对所有输入对共用。基准 $\\frac{3}{7}$ 是 Cope 的双输入猜测策略在此场景给出的界。",
+          "title": "改进 Cope 的五对六输入二元输出局域模型",
+          "value": "改进这一构造将严格提高五对六输入二元贝尔场景的无信号探测阈值的已知下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas Cope"
+        ],
+        "locator": "Printed page seven, second paragraph of Conclusions and Discussion. Printed pages five and six give the baseline and the attempted improvements. Printed pages two and three define the model.",
+        "path": "README.md",
+        "prior_credit": "Thomas Cope proposed improving the local strategy for asymmetric input counts and singled out the five-by-six case. He supplied the two-input guessing bound and reported the limits of the variants tested in that case.",
+        "revision": "f489e7e8553c99af65509cecbb7e87a58835a644",
+        "sha256": "c67aa49d80b6dcc620fe3abe332e87a6b8c2ea9166639bf996b96d4de068df72"
+      },
+      "state": "preparing",
+      "target_digest": "9fd99371cb5e3f4781e56b4ad39227b53fd3632c130defac443e7a02fc91f14a"
+    }
+  }
 }
